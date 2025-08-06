@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural AI - Task Manager</title>
+    <link rel="stylesheet" href="styles/task-manager.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="task-manager-container">
+        <!-- Header -->
+        <header class="task-manager-header">
+            <div class="header-left">
+                <h1>📋 Task Manager</h1>
+                <p>Neural AI System Task Management & Monitoring</p>
+            </div>
+            <div class="header-right">
+                <div class="system-status">
+                    <span class="status-indicator active"></span>
+                    <span class="status-text">System Active</span>
+                </div>
+                <div class="window-controls">
+                    <button class="window-btn" id="minimize-btn" title="Minimize">
+                        <i class="fas fa-window-minimize"></i>
+                    </button>
+                    <button class="window-btn" id="maximize-btn" title="Maximize">
+                        <i class="fas fa-window-maximize"></i>
+                    </button>
+                    <button class="window-btn close" id="close-btn" title="Close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="task-manager-content">
+            <!-- Task Overview -->
+            <div class="task-overview-section">
+                <h2>📊 Task Overview</h2>
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="overview-icon">🔄</div>
+                        <div class="overview-content">
+                            <h3>Active Tasks</h3>
+                            <div class="overview-value" id="active-tasks-count">0</div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">⏸️</div>
+                        <div class="overview-content">
+                            <h3>Paused Tasks</h3>
+                            <div class="overview-value" id="paused-tasks-count">0</div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">✅</div>
+                        <div class="overview-content">
+                            <h3>Completed Tasks</h3>
+                            <div class="overview-value" id="completed-tasks-count">0</div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">❌</div>
+                        <div class="overview-content">
+                            <h3>Failed Tasks</h3>
+                            <div class="overview-value" id="failed-tasks-count">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Controls -->
+            <div class="task-controls-section">
+                <h2>🎛️ Task Controls</h2>
+                <div class="controls-grid">
+                    <button class="control-btn primary" id="start-all-tasks">
+                        <i class="fas fa-play"></i>
+                        Start All Tasks
+                    </button>
+                    <button class="control-btn warning" id="pause-all-tasks">
+                        <i class="fas fa-pause"></i>
+                        Pause All Tasks
+                    </button>
+                    <button class="control-btn danger" id="stop-all-tasks">
+                        <i class="fas fa-stop"></i>
+                        Stop All Tasks
+                    </button>
+                    <button class="control-btn info" id="refresh-tasks">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <button class="control-btn success" id="add-task">
+                        <i class="fas fa-plus"></i>
+                        Add Task
+                    </button>
+                    <button class="control-btn secondary" id="clear-completed">
+                        <i class="fas fa-trash"></i>
+                        Clear Completed
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div class="task-list-section">
+                <h2>📋 Task List</h2>
+                <div class="task-list-container">
+                    <div class="task-list-header">
+                        <div class="task-header-item">Task ID</div>
+                        <div class="task-header-item">Status</div>
+                        <div class="task-header-item">Last Run</div>
+                        <div class="task-header-item">Next Run</div>
+                        <div class="task-header-item">Run Count</div>
+                        <div class="task-header-item">Actions</div>
+                    </div>
+                    <div class="task-list-body" id="task-list-body">
+                        <!-- Tasks will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Details -->
+            <div class="task-details-section">
+                <h2>🔍 Task Details</h2>
+                <div class="task-details-container" id="task-details">
+                    <div class="no-task-selected">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Select a task to view details</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="performance-section">
+                <h2>📈 Performance Metrics</h2>
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <h3>Task Execution Time</h3>
+                        <canvas id="execution-time-chart"></canvas>
+                    </div>
+                    <div class="performance-card">
+                        <h3>Task Success Rate</h3>
+                        <canvas id="success-rate-chart"></canvas>
+                    </div>
+                    <div class="performance-card">
+                        <h3>System Load</h3>
+                        <canvas id="system-load-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Log -->
+            <div class="task-log-section">
+                <h2>📝 Task Log</h2>
+                <div class="log-controls">
+                    <button class="log-btn" id="clear-log">
+                        <i class="fas fa-trash"></i>
+                        Clear Log
+                    </button>
+                    <button class="log-btn" id="export-log">
+                        <i class="fas fa-download"></i>
+                        Export Log
+                    </button>
+                    <div class="log-filter">
+                        <select id="log-level-filter">
+                            <option value="all">All Levels</option>
+                            <option value="info">Info</option>
+                            <option value="warning">Warning</option>
+                            <option value="error">Error</option>
+                            <option value="success">Success</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="task-log" id="task-log">
+                    <!-- Log entries will be dynamically populated -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Status Bar -->
+        <footer class="task-manager-footer">
+            <div class="footer-left">
+                <span id="total-tasks">Total Tasks: 0</span>
+                <span id="active-intervals">Active Intervals: 0</span>
+            </div>
+            <div class="footer-center">
+                <span id="last-update">Last Update: --</span>
+            </div>
+            <div class="footer-right">
+                <span id="system-uptime">Uptime: --</span>
+                <span id="memory-usage">Memory: --</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/task-manager.js"></script>
+</body>
+</html> 

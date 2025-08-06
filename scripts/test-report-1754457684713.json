@@ -1,0 +1,125 @@
+{
+  "timestamp": "2025-08-06T05:21:24.712Z",
+  "totalTests": 23,
+  "passedTests": 19,
+  "failedTests": 4,
+  "successRate": 82.6086956521739,
+  "totalTime": 148,
+  "results": [
+    {
+      "name": "Task Manager",
+      "status": "FAILED",
+      "error": "Cannot read properties of undefined (reading 'handle')"
+    },
+    {
+      "name": "AEGIS Core Initialization",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AEGIS Security Protocols",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AEGIS Neural Networks",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Quantum Integration Loading",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Quantum Server Functions",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Health Monitor Initialization",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Performance Metrics",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "System Status Monitoring",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AI Network Creation",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AI Training Data Storage",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AI Performance Metrics",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AI Training Status",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Security Threat Detection",
+      "status": "FAILED",
+      "error": ""
+    },
+    {
+      "name": "Security Components",
+      "status": "FAILED",
+      "error": "crypto.createCipher is not a function"
+    },
+    {
+      "name": "File System Write",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "File System Read",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "File System Cleanup",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Package Configuration",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Configuration Loading",
+      "status": "FAILED",
+      "error": "Cannot read properties of undefined (reading 'handle')"
+    },
+    {
+      "name": "Memory Usage Monitoring",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "CPU Performance",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "I/O Performance",
+      "status": "PASSED",
+      "error": null
+    }
+  ]
+}

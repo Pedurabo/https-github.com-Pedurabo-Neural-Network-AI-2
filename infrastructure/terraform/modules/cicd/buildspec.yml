@@ -1,0 +1,41 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "🚀 Starting build for $PROJECT_NAME in $ENVIRONMENT"
+      - echo "Build started on `date`"
+      - aws --version
+      - node --version
+      - npm --version
+      - echo "Logging in to Amazon ECR..."
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $ECR_REPOSITORY_URI
+      - REPOSITORY_URI=$ECR_REPOSITORY_URI
+      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+      - echo "Building image with tag: $IMAGE_TAG"
+
+  build:
+    commands:
+      - echo "🔨 Building application..."
+      - npm ci
+      - npm run build
+      - echo "🐳 Building Docker image..."
+      - docker build -t $REPOSITORY_URI:$IMAGE_TAG .
+      - docker tag $REPOSITORY_URI:$IMAGE_TAG $REPOSITORY_URI:latest
+      - echo "✅ Build completed on `date`"
+
+  post_build:
+    commands:
+      - echo "📦 Pushing Docker image to ECR..."
+      - docker push $REPOSITORY_URI:$IMAGE_TAG
+      - docker push $REPOSITORY_URI:latest
+      - echo "📋 Writing image definitions file..."
+      - printf '{"ImageURI":"%s"}' $REPOSITORY_URI:$IMAGE_TAG > imageDefinitions.json
+      - echo "🎉 Build and push completed successfully!"
+
+artifacts:
+  files:
+    - imageDefinitions.json
+    - appspec.yml
+    - taskdef.json
+  discard-paths: no 

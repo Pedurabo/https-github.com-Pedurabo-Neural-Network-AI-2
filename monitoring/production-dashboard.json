@@ -1,0 +1,186 @@
+{
+  "dashboardName": "Neural-Network-AI-Production",
+  "dashboardBody": {
+    "widgets": [
+      {
+        "type": "metric",
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "height": 6,
+        "properties": {
+          "metrics": [
+            ["AWS/ECS", "CPUUtilization", "ServiceName", "neural-network-ai-service", "ClusterName", "neural-network-ai-production"],
+            [".", "MemoryUtilization", ".", ".", ".", "."]
+          ],
+          "period": 300,
+          "stat": "Average",
+          "region": "us-west-2",
+          "title": "ECS Service Performance",
+          "view": "timeSeries",
+          "stacked": false,
+          "yAxis": {
+            "left": {
+              "min": 0,
+              "max": 100
+            }
+          }
+        }
+      },
+      {
+        "type": "metric",
+        "x": 12,
+        "y": 0,
+        "width": 12,
+        "height": 6,
+        "properties": {
+          "metrics": [
+            ["AWS/ApplicationELB", "RequestCount", "LoadBalancer", "neural-network-ai-alb"],
+            [".", "TargetResponseTime", ".", "."],
+            [".", "HTTPCode_Target_2XX_Count", ".", "."],
+            [".", "HTTPCode_Target_4XX_Count", ".", "."],
+            [".", "HTTPCode_Target_5XX_Count", ".", "."]
+          ],
+          "period": 300,
+          "stat": "Sum",
+          "region": "us-west-2",
+          "title": "Load Balancer Metrics",
+          "view": "timeSeries",
+          "stacked": false
+        }
+      },
+      {
+        "type": "metric",
+        "x": 0,
+        "y": 6,
+        "width": 12,
+        "height": 6,
+        "properties": {
+          "metrics": [
+            ["AWS/WAFV2", "AllowedRequests", "WebACL", "neural-network-ai-waf-web-acl-production"],
+            [".", "BlockedRequests", ".", "."],
+            [".", "CountedRequests", ".", "."]
+          ],
+          "period": 300,
+          "stat": "Sum",
+          "region": "us-west-2",
+          "title": "WAF Security Metrics",
+          "view": "timeSeries",
+          "stacked": false
+        }
+      },
+      {
+        "type": "metric",
+        "x": 12,
+        "y": 6,
+        "width": 12,
+        "height": 6,
+        "properties": {
+          "metrics": [
+            ["AWS/RDS", "CPUUtilization", "DBInstanceIdentifier", "neural-network-ai-production"],
+            [".", "DatabaseConnections", ".", "."],
+            [".", "FreeableMemory", ".", "."]
+          ],
+          "period": 300,
+          "stat": "Average",
+          "region": "us-west-2",
+          "title": "RDS Database Metrics",
+          "view": "timeSeries",
+          "stacked": false
+        }
+      },
+      {
+        "type": "metric",
+        "x": 0,
+        "y": 12,
+        "width": 12,
+        "height": 6,
+        "properties": {
+          "metrics": [
+            ["NeuralNetworkAI/Production", "AEGIS_Operations_Per_Second"],
+            [".", "AEGIS_Response_Time"],
+            [".", "AEGIS_Security_Scans"],
+            [".", "AEGIS_Neural_Patterns_Analyzed"]
+          ],
+          "period": 300,
+          "stat": "Average",
+          "region": "us-west-2",
+          "title": "AEGIS Core Performance",
+          "view": "timeSeries",
+          "stacked": false
+        }
+      },
+      {
+        "type": "metric",
+        "x": 12,
+        "y": 12,
+        "width": 12,
+        "height": 6,
+        "properties": {
+          "metrics": [
+            ["NeuralNetworkAI/Production", "Quantum_Processing_Operations"],
+            [".", "Quantum_State_Transitions"],
+            [".", "Quantum_Entanglement_Events"]
+          ],
+          "period": 300,
+          "stat": "Sum",
+          "region": "us-west-2",
+          "title": "Quantum Processing Metrics",
+          "view": "timeSeries",
+          "stacked": false
+        }
+      },
+      {
+        "type": "log",
+        "x": 0,
+        "y": 18,
+        "width": 24,
+        "height": 6,
+        "properties": {
+          "query": "SOURCE '/aws/ecs/neural-network-ai-production'\n| fields @timestamp, @message\n| filter @message like /ERROR/ or @message like /WARN/\n| sort @timestamp desc\n| limit 100",
+          "region": "us-west-2",
+          "title": "Application Error Logs",
+          "view": "table"
+        }
+      },
+      {
+        "type": "metric",
+        "x": 0,
+        "y": 24,
+        "width": 12,
+        "height": 6,
+        "properties": {
+          "metrics": [
+            ["AWS/CloudWatch", "IncomingLogEvents", "LogGroupName", "/aws/ecs/neural-network-ai-production"],
+            [".", "IncomingBytes", ".", "."]
+          ],
+          "period": 300,
+          "stat": "Sum",
+          "region": "us-west-2",
+          "title": "Logging Metrics",
+          "view": "timeSeries",
+          "stacked": false
+        }
+      },
+      {
+        "type": "metric",
+        "x": 12,
+        "y": 24,
+        "width": 12,
+        "height": 6,
+        "properties": {
+          "metrics": [
+            ["AWS/S3", "NumberOfObjects", "BucketName", "neural-network-ai-production-data"],
+            [".", "BucketSizeBytes", ".", "."]
+          ],
+          "period": 86400,
+          "stat": "Average",
+          "region": "us-west-2",
+          "title": "S3 Storage Metrics",
+          "view": "timeSeries",
+          "stacked": false
+        }
+      }
+    ]
+  }
+} 

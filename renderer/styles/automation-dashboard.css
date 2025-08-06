@@ -1,0 +1,959 @@
+/**
+ * Automation Dashboard Styles
+ * Modern, responsive design for AI automation monitoring and control
+ */
+
+.automation-dashboard-container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.automation-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.automation-header h1 {
+    color: var(--text);
+    margin: 0 0 10px 0;
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.automation-header p {
+    color: var(--textSecondary);
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+/* Automation Grid Layout */
+.automation-grid {
+    display: grid;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* Workflow Management Section */
+.workflow-section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.workflow-section h2 {
+    color: var(--text);
+    margin: 0 0 25px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.workflow-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.control-btn.primary {
+    background: var(--primary);
+    color: white;
+}
+
+.control-btn.warning {
+    background: var(--warning);
+    color: white;
+}
+
+.control-btn.info {
+    background: var(--info);
+    color: white;
+}
+
+.control-btn.success {
+    background: var(--success);
+    color: white;
+}
+
+.control-btn.danger {
+    background: var(--error);
+    color: white;
+}
+
+.control-btn.small {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+/* Workflow Status */
+.workflow-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.status-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.status-card.running {
+    border-color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.1);
+}
+
+.status-card.completed {
+    border-color: var(--success);
+    background: rgba(var(--success-rgb), 0.1);
+}
+
+.status-card.failed {
+    border-color: var(--error);
+    background: rgba(var(--error-rgb), 0.1);
+}
+
+.status-icon {
+    font-size: 2rem;
+}
+
+.status-content h4 {
+    color: var(--text);
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.status-value {
+    color: var(--text);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Active Workflows */
+.active-workflows-section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.active-workflows-section h2 {
+    color: var(--text);
+    margin: 0 0 25px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.active-workflows-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.workflow-item {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.workflow-item.running {
+    border-color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.05);
+}
+
+.workflow-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.workflow-header h4 {
+    color: var(--text);
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.workflow-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.workflow-progress {
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    color: var(--textSecondary);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.workflow-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--textSecondary);
+    font-size: 0.8rem;
+}
+
+.no-active-workflows {
+    text-align: center;
+    color: var(--textSecondary);
+    padding: 40px;
+    font-style: italic;
+}
+
+/* AI Models Section */
+.ai-models-section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.ai-models-section h2 {
+    color: var(--text);
+    margin: 0 0 25px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.ai-models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.ai-model-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.ai-model-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+}
+
+.model-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.model-header h4 {
+    color: var(--text);
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.model-type {
+    background: var(--primary);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.model-metrics {
+    margin-bottom: 15px;
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.metric .label {
+    color: var(--textSecondary);
+    font-size: 0.9rem;
+}
+
+.metric .value {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.model-capabilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.capability {
+    background: var(--surface);
+    color: var(--textSecondary);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+}
+
+/* Automation Rules Section */
+.automation-rules-section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.automation-rules-section h2 {
+    color: var(--text);
+    margin: 0 0 25px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.automation-rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.automation-rule-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.automation-rule-card.active {
+    border-color: var(--success);
+    background: rgba(var(--success-rgb), 0.05);
+}
+
+.automation-rule-card.inactive {
+    border-color: var(--border);
+    opacity: 0.7;
+}
+
+.rule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.rule-header h4 {
+    color: var(--text);
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.rule-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-indicator.active {
+    background: var(--success);
+}
+
+.status-indicator.inactive {
+    background: var(--textSecondary);
+}
+
+.status-text {
+    color: var(--textSecondary);
+    font-size: 0.9rem;
+}
+
+.rule-info p {
+    color: var(--textSecondary);
+    margin: 0 0 10px 0;
+    line-height: 1.5;
+}
+
+.rule-stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 0.8rem;
+    color: var(--textSecondary);
+}
+
+.rule-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Performance Section */
+.performance-section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.performance-section h2 {
+    color: var(--text);
+    margin: 0 0 25px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.performance-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.performance-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+}
+
+.performance-card h3 {
+    color: var(--text);
+    margin: 0 0 15px 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Metrics Section */
+.metrics-section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.metrics-section h2 {
+    color: var(--text);
+    margin: 0 0 25px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.metric-card {
+    background: var(--background);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.metric-card:hover::before {
+    transform: scaleX(1);
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary);
+}
+
+.metric-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.metric-content h3 {
+    color: var(--text);
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.metric-value {
+    color: var(--text);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.metric-trend {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Insights Section */
+.insights-section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.insights-section h2 {
+    color: var(--text);
+    margin: 0 0 25px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.insights-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.insight-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.insight-card.optimization {
+    border-left: 4px solid var(--primary);
+}
+
+.insight-card.security {
+    border-left: 4px solid var(--warning);
+}
+
+.insight-card.ai {
+    border-left: 4px solid var(--info);
+}
+
+.insight-card.high {
+    border-color: var(--error);
+}
+
+.insight-card.medium {
+    border-color: var(--warning);
+}
+
+.insight-card.low {
+    border-color: var(--info);
+}
+
+.insight-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.insight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.insight-header h4 {
+    color: var(--text);
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.priority-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.priority-badge.high {
+    background: var(--error);
+    color: white;
+}
+
+.priority-badge.medium {
+    background: var(--warning);
+    color: white;
+}
+
+.priority-badge.low {
+    background: var(--info);
+    color: white;
+}
+
+.insight-card p {
+    color: var(--textSecondary);
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+}
+
+.action-btn {
+    background: var(--primary);
+    color: var(--text);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-1px);
+}
+
+/* Automation Log Section */
+.automation-log-section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.automation-log-section h2 {
+    color: var(--text);
+    margin: 0 0 25px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.automation-log {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    display: flex;
+    gap: 15px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-entry.info {
+    color: var(--info);
+}
+
+.log-entry.warning {
+    color: var(--warning);
+}
+
+.log-entry.success {
+    color: var(--success);
+}
+
+.log-entry.error {
+    color: var(--error);
+}
+
+.log-timestamp {
+    color: var(--textSecondary);
+    font-weight: 500;
+    min-width: 80px;
+}
+
+.log-level {
+    font-weight: 600;
+    min-width: 60px;
+}
+
+.log-message {
+    color: var(--text);
+    flex: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .automation-dashboard-container {
+        padding: 15px;
+    }
+    
+    .automation-header {
+        padding: 20px;
+    }
+    
+    .automation-header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .workflow-controls {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .ai-models-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .performance-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .workflow-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .rule-stats {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .automation-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .automation-header p {
+        font-size: 1rem;
+    }
+    
+    .workflow-item,
+    .ai-model-card,
+    .automation-rule-card,
+    .performance-card,
+    .metric-card,
+    .insight-card {
+        padding: 15px;
+    }
+    
+    .log-entry {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.workflow-item.running {
+    animation: pulse 2s infinite;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.workflow-item,
+.ai-model-card,
+.automation-rule-card,
+.performance-card,
+.metric-card,
+.insight-card {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Loading states */
+.automation-dashboard-container.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.automation-dashboard-container.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 4px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Accessibility improvements */
+.control-btn:focus,
+.workflow-item:focus,
+.ai-model-card:focus,
+.automation-rule-card:focus,
+.performance-card:focus,
+.metric-card:focus,
+.insight-card:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.action-btn:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .workflow-item,
+    .ai-model-card,
+    .automation-rule-card,
+    .performance-card,
+    .metric-card,
+    .insight-card {
+        border-width: 2px;
+    }
+    
+    .control-btn,
+    .action-btn {
+        border: 2px solid var(--text);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .workflow-item,
+    .ai-model-card,
+    .automation-rule-card,
+    .performance-card,
+    .metric-card,
+    .insight-card,
+    .control-btn,
+    .action-btn {
+        transition: none;
+    }
+    
+    .workflow-item:hover,
+    .ai-model-card:hover,
+    .automation-rule-card:hover,
+    .performance-card:hover,
+    .metric-card:hover,
+    .insight-card:hover {
+        transform: none;
+    }
+    
+    .control-btn:hover,
+    .action-btn:hover {
+        transform: none;
+    }
+    
+    .workflow-item.running {
+        animation: none;
+    }
+} 

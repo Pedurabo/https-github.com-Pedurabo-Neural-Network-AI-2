@@ -1,0 +1,140 @@
+{
+  "timestamp": "2025-08-06T05:22:54.209Z",
+  "totalTests": 26,
+  "passedTests": 23,
+  "failedTests": 3,
+  "successRate": 88.46153846153845,
+  "totalTime": 131,
+  "results": [
+    {
+      "name": "Task Manager",
+      "status": "FAILED",
+      "error": "Cannot read properties of undefined (reading 'handle')"
+    },
+    {
+      "name": "AEGIS Core Initialization",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AEGIS Security Protocols",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AEGIS Neural Networks",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Quantum Integration Loading",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Quantum Server Functions",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Health Monitor Initialization",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Performance Metrics",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "System Status Monitoring",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AI Network Creation",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AI Training Data Storage",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AI Performance Metrics",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "AI Training Status",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Security Threat Detection",
+      "status": "FAILED",
+      "error": ""
+    },
+    {
+      "name": "Security Encryption/Decryption",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Security Access Control",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Security Rate Limiting",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Security Status",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "File System Write",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "File System Read",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "File System Cleanup",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Package Configuration",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Configuration Loading",
+      "status": "FAILED",
+      "error": "Cannot read properties of undefined (reading 'handle')"
+    },
+    {
+      "name": "Memory Usage Monitoring",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "CPU Performance",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "I/O Performance",
+      "status": "PASSED",
+      "error": null
+    }
+  ]
+}

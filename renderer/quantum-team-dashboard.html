@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚛️ Quantum Integration System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #00ff88;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #00ff88, #00ccff, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #cccccc;
+            font-size: 1.1em;
+        }
+
+        .system-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .overview-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .overview-card h3 {
+            color: #00ff88;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .overview-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .silos-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .silo-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .silo-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .developmental .silo-header {
+            background: linear-gradient(45deg, #00ff88, #00cc88);
+            color: #000;
+        }
+
+        .operational .silo-header {
+            background: linear-gradient(45deg, #00ccff, #0088cc);
+            color: #000;
+        }
+
+        .security .silo-header {
+            background: linear-gradient(45deg, #ff6b6b, #cc4444);
+            color: #000;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .team-1 { border-left-color: #00ff88; }
+        .team-2 { border-left-color: #00cc88; }
+        .team-3 { border-left-color: #00aa88; }
+        .team-4 { border-left-color: #00ccff; }
+        .team-5 { border-left-color: #0088cc; }
+        .team-6 { border-left-color: #0066aa; }
+        .team-7 { border-left-color: #ff6b6b; }
+        .team-8 { border-left-color: #cc4444; }
+        .team-9 { border-left-color: #aa2222; }
+
+        .team-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .team-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .team-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .status-active { background: #00ff88; color: #000; }
+        .status-busy { background: #ffaa00; color: #000; }
+        .status-idle { background: #666666; color: #fff; }
+
+        .team-members {
+            color: #cccccc;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .team-specialties {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .specialty-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            color: #ffffff;
+        }
+
+        .tasks-container {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .task-item {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-left: 3px solid;
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            background: rgba(0, 0, 0, 0.5);
+            transform: translateX(3px);
+        }
+
+        .task-priority-critical { border-left-color: #ff4444; }
+        .task-priority-high { border-left-color: #ffaa00; }
+        .task-priority-medium { border-left-color: #00ccff; }
+        .task-priority-low { border-left-color: #666666; }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .task-title {
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 0.95em;
+        }
+
+        .task-priority {
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .priority-critical { background: #ff4444; color: #fff; }
+        .priority-high { background: #ffaa00; color: #000; }
+        .priority-medium { background: #00ccff; color: #000; }
+        .priority-low { background: #666666; color: #fff; }
+
+        .task-description {
+            color: #cccccc;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8em;
+            color: #aaaaaa;
+        }
+
+        .task-status {
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .status-pending { background: #666666; color: #fff; }
+        .status-in-progress { background: #00ccff; color: #000; }
+        .status-review { background: #ffaa00; color: #000; }
+        .status-completed { background: #00ff88; color: #000; }
+        .status-blocked { background: #ff4444; color: #fff; }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: linear-gradient(45deg, #00ff88, #00cc88);
+            color: #000;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00ccff);
+            transition: width 0.3s ease;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2em;
+            color: #00ff88;
+        }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid #00ff88;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 255, 136, 0.9);
+            color: #000;
+            padding: 15px 20px;
+            border-radius: 10px;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 1200px) {
+            .silos-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚛️ Quantum Integration System</h1>
+        <p>Real-time quantum processing and team coordination</p>
+    </div>
+
+    <div class="system-overview" id="systemOverview">
+        <div class="overview-card">
+            <h3>Total Teams</h3>
+            <div class="number" id="totalTeams">9</div>
+        </div>
+        <div class="overview-card">
+            <h3>Total Tasks</h3>
+            <div class="number" id="totalTasks">36</div>
+        </div>
+        <div class="overview-card">
+            <h3>Critical Tasks</h3>
+            <div class="number" id="criticalTasks">9</div>
+        </div>
+        <div class="overview-card">
+            <h3>Completed Tasks</h3>
+            <div class="number" id="completedTasks">0</div>
+        </div>
+        <div class="overview-card">
+            <h3>System Utilization</h3>
+            <div class="number" id="systemUtilization">0%</div>
+        </div>
+        <div class="overview-card">
+            <h3>Active Teams</h3>
+            <div class="number" id="activeTeams">0</div>
+        </div>
+    </div>
+
+    <div class="silos-container">
+        <!-- Developmental Silo -->
+        <div class="silo-section developmental">
+            <div class="silo-header">🏗️ Developmental Silo</div>
+            <div id="developmentalTeams"></div>
+        </div>
+
+        <!-- Operational Silo -->
+        <div class="silo-section operational">
+            <div class="silo-header">⚙️ Operational Silo</div>
+            <div id="operationalTeams"></div>
+        </div>
+
+        <!-- Security Silo -->
+        <div class="silo-section security">
+            <div class="silo-header">🔒 Security Silo</div>
+            <div id="securityTeams"></div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" onclick="refreshData()">🔄 Refresh</button>
+        <button class="control-btn" onclick="exportReport()">📊 Export Report</button>
+        <button class="control-btn" onclick="toggleAutoRefresh()">⏸️ Auto Refresh</button>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="js/quantum-core/quantum-team-dashboard.js"></script>
+</body>
+</html> 
